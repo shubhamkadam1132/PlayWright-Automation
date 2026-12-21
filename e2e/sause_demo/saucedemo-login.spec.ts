@@ -76,10 +76,7 @@ test.describe('SauceDemo Login', () => {
   test('TC_LOGIN_010 - problem user account login', async ({ page }) => {
     await login(page, 'problem_user', 'secret_sauce');
     await expect(page).toHaveURL(/inventory\.html/);
-  });
-    test('TC_LOGIN_011 - problem user account login', async ({ page }) => {
-      await login(page, 'problem_user', 'secret_sauce');
-    await expect(page).toHaveURL(/inventory\.html/);
+  
   });
 });
 
