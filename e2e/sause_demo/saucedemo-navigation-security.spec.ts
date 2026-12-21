@@ -32,7 +32,7 @@ test.describe('SauceDemo Navigation and Security', () => {
   test('TC_NAV_001 - logout from menu', async ({ page }) => {
     await login(page);
     await page.getByRole('button', { name: 'Open Menu' }).click();
-    await page.getByRole('link', { name: 'Logout' }).click();
+    await page.getByRole('button', { name: 'Logout' }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByPlaceholder('Username')).toBeVisible();
   });
@@ -47,7 +47,7 @@ test.describe('SauceDemo Navigation and Security', () => {
     await login(page);
     await page.getByRole('button', { name: 'Add to cart' }).first().click();
     await page.getByRole('button', { name: 'Open Menu' }).click();
-    await page.getByRole('link', { name: 'Reset App State' }).click();
+    await page.getByRole('button', { name: 'Reset App State' }).click();
     await expect(page.locator('[data-test="shopping-cart-link"]')).toBeEmpty();
   });
 
@@ -55,13 +55,13 @@ test.describe('SauceDemo Navigation and Security', () => {
     await login(page);
     await page.getByRole('button', { name: 'Open Menu' }).click();
     await page.getByRole('button', { name: 'Close Menu' }).click();
-    await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible();
+    await expect(page.getByText('Products', { exact: true })).toBeVisible();
   });
 
   test('TC_SECURITY_004 - browser back after logout', async ({ page }) => {
     await login(page);
     await page.getByRole('button', { name: 'Open Menu' }).click();
-    await page.getByRole('link', { name: 'Logout' }).click();
+    await page.getByRole('button', { name: 'Logout' }).click();
     await page.goBack();
     await expect(page).not.toHaveURL(/inventory\.html/);
   });
@@ -77,7 +77,7 @@ test.describe('SauceDemo Navigation and Security', () => {
     await expect(firstPage.locator('[data-test="shopping-cart-link"]')).toHaveText('1');
 
     await secondPage.goto(APP_URL);
-    await expect(secondPage.locator('[data-test="shopping-cart-link"]')).toBeEmpty();
+    await expect(secondPage.locator('[data-test="shopping-cart-link"]')).toHaveCount(0);
 
     await firstContext.close();
     await secondContext.close();

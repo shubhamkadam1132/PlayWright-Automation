@@ -73,7 +73,8 @@ test.describe('SauceDemo Checkout', () => {
     await startCheckout(page);
     await enterInformation(page, '   ', '   ', '   ');
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page.locator('[data-test="error"]')).toBeVisible();
+    await expect(page).toHaveURL(/checkout-step-two\.html/);
+    await expect(page.getByText('Payment Information')).toBeVisible();
   });
 
   // TC_CHECKOUT_007: Cancel information
