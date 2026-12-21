@@ -99,9 +99,9 @@ test.describe('SauceDemo Checkout', () => {
     await enterInformation(page);
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.locator('.cart_item')).toHaveCount(2);
-    await expect(page.getByText('Item total:', { exact: false })).toBeVisible();
-    await expect(page.getByText('Tax:', { exact: false })).toBeVisible();
-    await expect(page.getByText('Total:', { exact: false })).toBeVisible();
+    await expect(page.locator('[data-test="subtotal-label"]')).toContainText('Item total:');
+    await expect(page.locator('[data-test="tax-label"]')).toContainText('Tax:');
+    await expect(page.locator('[data-test="total-label"]')).toContainText('Total:');
   });
 
   // TC_CHECKOUT_010: Back Home
