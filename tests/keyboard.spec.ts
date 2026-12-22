@@ -15,13 +15,12 @@ await page.keyboard.press('Control+C');
 
 await page.locator("#password").click();
 
+
+
+
 await page.waitForTimeout (3000)
 
 await page.keyboard.press('Control+V');
-
-
-
-
 
 
 

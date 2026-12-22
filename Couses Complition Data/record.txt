@@ -30,4 +30,15 @@ Api Testing  --
 1-07-2026 -- inpp
 
 
-Git 
+Git  
+
+06-07-2026 -- Done 
+
+Playwright mcp
+
+15-07-2026 -- Done 
+07-07-2026 -- Done 
+
+
+
+
