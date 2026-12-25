@@ -1,7 +1,7 @@
 import test, { expect } from "playwright/test";
 
 
-test('verify login locator', async ({ page }) => {
+test('verify login locator', async ({ page,context}) => {
 
 //await page.goto("https://sauce-demo.myshopify.com/");
     await page.goto("https://mail.rediff.com/cgi-bin/login.cgi");
