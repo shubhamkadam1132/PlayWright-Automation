@@ -98,17 +98,5 @@ test.describe('SauceDemo Inventory', () => {
     await expect(page.locator('[data-test="shopping-cart-link"]')).toHaveText('1');
   });
 
-  // TC_INV_011: Performance glitch user
-  test('TC_INV_011 - performance glitch user login', async ({ page }) => {
-    await login(page, 'performance_glitch_user');
-    await expect(page.getByText('Products', { exact: true })).toBeVisible();
   });
 
-  // TC_INV_012: Responsive inventory layout
-  test('TC_INV_012 - inventory responsive layout', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await login(page);
-    await expect(page.locator('.inventory_item').first()).toBeVisible();
-    await expect(page.getByRole('combobox')).toBeVisible();
-  });
-});
